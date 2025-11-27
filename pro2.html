@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luce d'Uva - Productos</title>
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css22.css">
+</head>
+<body>
+    <!-- PANTALLA DE BIENVENIDA -->
+    <div id="welcome-screen">
+        <div class="welcome-circles">
+            <div class="welcome-circle"></div>
+            <div class="welcome-circle"></div>
+            <div class="welcome-circle"></div>
+            <div class="welcome-circle"></div>
+        </div>
+
+        <div class="welcome-content">
+            <img src="logo.jpeg" alt="Luce d'Uva" class="logo-welcome">
+            <h1 class="welcome-title">¡Bienvenido!</h1>
+            <p class="welcome-subtitle">Luce d'Uva</p>
+            <p class="welcome-description">
+                "Luce d'Uva: donde cada uva se transforma en un vino que ilumina tus mejores momentos."
+            </p>
+            <button class="btn-enter" onclick="hideWelcome()">Entrar al Sitio</button>
+        </div>
+    </div>
+
+    <!-- FONDO ANIMADO -->
+    <div class="animated-bg">
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="header" id="inicio">
+        <nav class="nav-container">
+            <div class="logo">Luce d'Uva</div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html">Inicio</a></li>
+                <li class="nav-item"><a href="pro2.html">Productos</a></li>
+                <li class="nav-item"><a href="empresas.html">Empresas Relacionadas</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="hero-card">
+            <h1 class="hero-title">Nuestros productos</h1>
+            <p class="hero-desc">
+                Descubre nuestra selección de vinos elaborados con uvas de alta calidad y procesos dedicados a resaltar la elegancia de cada copa:
+            </p>
+            <ul class="hero-list">
+                <li><strong>Vino Tinto Reserva "Aurora"</strong> – cuerpo medio y aroma a frutos rojos con notas de vainilla.</li>
+                <li><strong>Vino Tinto Joven "Brillo de Uva"</strong> – fresco, ligero y con matices frutales.</li>
+                <li><strong>Vino de Mesa "Clásico Vivo"</strong> – sabor equilibrado para el día a día.</li>
+                <li><strong>Ediciones Premium y Especiales</strong> – vinos exclusivos con perfiles únicos.</li>
+            </ul>
+            <p class="hero-desc">
+                Nuestros vinos están pensados para acompañar celebraciones, momentos únicos y experiencias llenas de sabor.
+            </p>
+        </div>
+    </section>
+
+    <h1 class="productos-header">Nuestros Productos</h1>
+
+    <!-- PRODUCTOS -->
+    <div class="cards-wrapper">
+
+        <!-- PRODUCTO 1 – VINO TINTO RESERVA "AURORA" -->
+        <div class="container">
+            <div class="card" data-base-price="1500">
+                <div class="card-head">
+                    <img src="logo.jpeg" class="card-logo">
+                    <img src="https://pngimg.com/uploads/wine/wine_PNG95514.png" class="product-img">
+                    <div class="product-detail">
+                        <h2>Vino Tinto Reserva "Aurora"</h2>
+                    </div>
+                    <span class="back-text">RESERVA</span>
+                </div>
+                <div class="card-body">
+                    <div class="product-desc">
+                        <span class="product-title">Vino Tinto Reserva<b>  “Aurora”</b> </span>
+                        <span class="badge">Ocasión Especial</span>
+                        <span class="product-caption">Cuerpo medio, aroma a frutos rojos, notas de vainilla</span>
+                        <span class="product-rating">
+                            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+                        </span>
+                    </div>
+
+                    <div class="product-properties">
+                        <span class="product-size">
+                            <h4>Tamaño</h4>
+                            <ul class="ul-size">
+                                <li><a>375</a></li>
+                                <li><a class="active">750</a></li>
+                                <li><a>1.5L</a></li>
+                            </ul>
+                        </span>
+                        <span class="product-color">
+                            <h4>Tipo</h4>
+                            <ul class="ul-color">
+                                <li><a class="dark-green active"></a></li>
+                                <li><a class="green"></a></li>
+                            </ul>
+                        </span>
+                    </div>
+
+                    <span class="product-price">MXN<b>1500</b></span>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRODUCTO 2 – VINO TINTO JOVEN "BRILLO DE UVA" -->
+        <div class="container">
+            <div class="card" data-base-price="2600">
+                <div class="card-head">
+                    <img src="pro1.jpeg" class="card-logo">
+                    <img src="https://pngimg.com/uploads/wine/wine_PNG95410.png" class="product-img">
+                    <div class="product-detail">
+                        <h2> "Brillo de Uva"</h2>
+                    </div>
+                    <span class="back-text">JOVEN</span>
+                </div>
+
+                <div class="card-body">
+                    <div class="product-desc">
+                        <span class="product-title">Vino Tinto Joven<b> "Brillo</b> de Uva"</span>
+                        <span class="badge">Casual</span>
+                        <span class="product-caption">Fresco, ligero y con matices frutales</span>
+                        <span class="product-rating">
+                            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+                        </span>
+                    </div>
+
+                    <div class="product-properties">
+                        <span class="product-size">
+                            <h4>Tamaño</h4>
+                            <ul class="ul-size">
+                                <li><a>375</a></li>
+                                <li><a class="active">750</a></li>
+                                <li><a>1.5L</a></li>
+                            </ul>
+                        </span>
+                        <span class="product-color">
+                            <h4>Tipo</h4>
+                            <ul class="ul-color">
+                                <li><a class="gold active"></a></li>
+                                <li><a class="green"></a></li>
+                            </ul>
+                        </span>
+                    </div>
+
+                    <span class="product-price">MXN<b>2600</b></span>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRODUCTO 3 – VINO DE MESA "CLÁSICO VIVO" -->
+        <div class="container">
+            <div class="card" data-base-price="2200">
+                <div class="card-head">
+                    <img src="pro2.jpeg" class="card-logo">
+                    <img src="https://pngimg.com/uploads/wine/wine_PNG95558.png" class="product-img">
+                    <div class="product-detail">
+                        <h2> "Clásico Vivo"</h2>
+                    </div>
+                    <span class="back-text">MESA</span>
+                </div>
+
+                <div class="card-body">
+                    <div class="product-desc">
+                        <span class="product-title">Vino de Mesa<b>"Clásico</b> Vivo"</span>
+                        <span class="badge">Día a Día</span>
+                        <span class="product-caption">Sabor equilibrado, perfecto para acompañar</span>
+                        <span class="product-rating">
+                            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+                        </span>
+                    </div>
+
+                    <div class="product-properties">
+                        <span class="product-size">
+                            <h4>Tamaño</h4>
+                            <ul class="ul-size">
+                                <li><a>375</a></li>
+                                <li><a class="active">750</a></li>
+                                <li><a>1.5L</a></li>
+                            </ul>
+                        </span>
+                        <span class="product-color">
+                            <h4>Tipo</h4>
+                            <ul class="ul-color">
+                                <li><a class="dark-green active"></a></li>
+                                <li><a class="gold"></a></li>
+                            </ul>
+                        </span>
+                    </div>
+
+                    <span class="product-price">MXN<b>2200</b></span>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRODUCTO 4 – VINO PREMIUM "NOCTURNO" -->
+        <div class="container">
+            <div class="card" data-base-price="4800">
+                <div class="card-head">
+                    <img src="pro3.jpeg" class="card-logo">
+                    <img src="https://pngimg.com/uploads/wine/wine_PNG95408.png" class="product-img">
+                    <div class="product-detail">
+                        <h2>Vino Premium "Nocturno"</h2>
+                    </div>
+                    <span class="back-text">PREMIUM</span>
+                </div>
+
+                <div class="card-body">
+                    <div class="product-desc">
+                        <span class="product-title">Vino Premium<b></b> "Nocturno"</span>
+                        <span class="badge">Carácter</span>
+                        <span class="product-caption">Elegante e intenso, textura sedosa</span>
+                        <span class="product-rating">
+                            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+                        </span>
+                    </div>
+
+                    <div class="product-properties">
+                        <span class="product-size">
+                            <h4>Tamaño</h4>
+                            <ul class="ul-size">
+                                <li><a>375</a></li>
+                                <li><a class="active">750</a></li>
+                                <li><a>1.5L</a></li>
+                            </ul>
+                        </span>
+                        <span class="product-color">
+                            <h4>Tipo</h4>
+                            <ul class="ul-color">
+                                <li><a class="gold active"></a></li>
+                                <li><a class="dark-green"></a></li>
+                            </ul>
+                        </span>
+                    </div>
+
+                    <span class="product-price">MXN<b>4800</b></span>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRODUCTO 5 – EDICIÓN ESPECIAL "LUZ DORADA" -->
+        <div class="container">
+            <div class="card" data-base-price="6500">
+                <div class="card-head">
+                    <img src="pro4.jpeg" class="card-logo">
+                    <img src="https://pngimg.com/uploads/wine/wine_PNG95530.png" class="product-img">
+                    <div class="product-detail">
+                        <h2>Edición Especial "Luz Dorada"</h2>
+                    </div>
+                    <span class="back-text">ESPECIAL</span>
+                </div>
+
+                <div class="card-body">
+                    <div class="product-desc">
+                        <span class="product-title">Edición Especial<b></b>"Luz Dorada" </span>
+                        <span class="badge">Exclusivo</span>
+                        <span class="product-caption">Producción limitada, acabado refinado</span>
+                        <span class="product-rating">
+                            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+                        </span>
+                    </div>
+
+                    <div class="product-properties">
+                        <span class="product-size">
+                            <h4>Tamaño</h4>
+                            <ul class="ul-size">
+                                <li><a>375</a></li>
+                                <li><a class="active">750</a></li>
+                                <li><a>1.5L</a></li>
+                            </ul>
+                        </span>
+                        <span class="product-color">
+                            <h4>Tipo</h4>
+                            <ul class="ul-color">
+                                <li><a class="dark-green active"></a></li>
+                                <li><a class="gold"></a></li>
+                            </ul>
+                        </span>
+                    </div>
+
+                    <span class="product-price">MXN<b>6500</b></span>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRODUCTO 6 – PACK DEGUSTACIÓN "TRILOGÍA" -->
+        <div class="container">
+            <div class="card" data-base-price="12000">
+                <div class="card-head">
+                    <img src="pro5.jpeg" class="card-logo">
+                    <img src="https://pngimg.com/uploads/wine/wine_PNG95550.png" class="product-img">
+                    <div class="product-detail">
+                        <h2>Pack Degustación "Trilogía"</h2>
+                    </div>
+                    <span class="back-text">PACK</span>
+                </div>
+
+                <div class="card-body">
+                    <div class="product-desc">
+                        <span class="product-title">Pack Degustación <b></b> "Trilogía"</span>
+                        <span class="badge">Degustación</span>
+                        <span class="product-caption">3 botellas: Reserva, Joven y Mesa</span>
+                        <span class="product-rating">
+                            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+                        </span>
+                    </div>
+
+                    <div class="product-properties">
+                        <span class="product-size">
+                            <h4>Incluye</h4>
+                            <ul class="ul-size">
+                                <li><a class="active">3x375</a></li>
+                            </ul>
+                        </span>
+                        <span class="product-color">
+                            <h4>Tipo</h4>
+                            <ul class="ul-color">
+                                <li><a class="gold active"></a></li>
+                                <li><a class="dark-green"></a></li>
+                            </ul>
+                        </span>
+                    </div>
+
+                    <span class="product-price">MXN<b>12000</b></span>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i></button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- CARRITO FLOTANTE -->
+    <button class="cart-button" onclick="toggleCart()">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+
+    <!-- OVERLAY DEL CARRITO -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+    <!-- MODAL DEL CARRITO -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <h2><i class="fas fa-shopping-bag"></i> Mi Carrito</h2>
+            <button class="cart-close" onclick="toggleCart()">×</button>
+        </div>
+
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">
+                <i class="fas fa-shopping-cart"></i>
+                <p>Tu carrito está vacío</p>
+                <p style="font-size: 14px; color: #ccc;">Agrega productos para comenzar</p>
+            </div>
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">$0 MXN</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">
+                <i class="fas fa-credit-card"></i> Finalizar Compra
+            </button>
+            <button class="clear-cart-btn" onclick="clearCart()">
+                <i class="fas fa-trash"></i> Vaciar Carrito
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ========== VARIABLES GLOBALES ==========
+        let cart = JSON.parse(localStorage.getItem('wineCart')) || [];
+
+        // ========== FUNCIÓN PARA OCULTAR BIENVENIDA ==========
+        function hideWelcome() {
+            const welcomeScreen = document.getElementById('welcome-screen');
+            welcomeScreen.classList.add('hidden');
+            setTimeout(() => {
+                welcomeScreen.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }, 800);
+        }
+
+        // Bloquear scroll inicial
+        document.body.style.overflow = 'hidden';
+
+        // ========== FUNCIONALIDAD DE PRODUCTOS ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cargar carrito al inicio
+            updateCart();
+
+            // ========== SELECCIÓN DE TAMAÑO ==========
+            document.querySelectorAll('.ul-size li a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const ul = this.closest('.ul-size');
+                    ul.querySelectorAll('a').forEach(a => a.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const card = this.closest('.card');
+                    const priceElement = card.querySelector('.product-price b');
+                    const basePrice = parseInt(card.getAttribute('data-base-price'));
+                    const size = this.textContent.trim();
+                    
+                    let newPrice = basePrice;
+                    if (size === '375' || size === '3x375') {
+                        newPrice = Math.round(basePrice * 0.6);
+                    } else if (size === '1.5L') {
+                        newPrice = Math.round(basePrice * 1.8);
+                    }
+                    
+                    priceElement.style.transform = 'scale(1.2)';
+                    priceElement.style.color = '#D4AF37';
+                    
+                    setTimeout(() => {
+                        priceElement.textContent = newPrice;
+                        priceElement.style.transform = 'scale(1)';
+                        priceElement.style.color = '#F5E6D3';
+                    }, 150);
+                });
+            });
+            
+            // ========== SELECCIÓN DE TIPO/COLOR ==========
+            document.querySelectorAll('.ul-color li a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const ul = this.closest('.ul-color');
+                    ul.querySelectorAll('a').forEach(a => a.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const card = this.closest('.card');
+                    const cardHead = card.querySelector('.card-head');
+                    
+                    let gradient = '';
+                    
+                    if (this.classList.contains('gold')) {
+                        gradient = 'linear-gradient(135deg, #D4AF37 8%, #C9A961 83%)';
+                    } else if (this.classList.contains('green')) {
+                        gradient = 'linear-gradient(135deg, #8B1538 8%, #722F37 83%)';
+                    } else if (this.classList.contains('dark-green')) {
+                        gradient = 'linear-gradient(135deg, #722F37 8%, #5C1F28 83%)';
+                    }
+                    
+                    cardHead.style.background = gradient;
+                });
+            });
+            
+            // ========== AGREGAR AL CARRITO ==========
+            document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const card = this.closest('.card');
+                    const name = card.querySelector('.product-detail h2').textContent;
+                    const price = parseInt(card.querySelector('.product-price b').textContent);
+                    const image = card.querySelector('.product-img').src;
+                    
+                    const activeSize = card.querySelector('.ul-size a.active');
+                    const size = activeSize ? activeSize.textContent.trim() : '750';
+                    
+                    const product = {
+                        id: Date.now(),
+                        name: name,
+                        price: price,
+                        size: size,
+                        image: image,
+                        quantity: 1
+                    };
+                    
+                    addToCart(product);
+                    
+                    this.style.transform = 'scale(0.8)';
+                    this.innerHTML = '<i class="fas fa-check"></i>';
+                    this.style.background = 'linear-gradient(135deg, #32CD32, #228B22)';
+                    
+                    setTimeout(() => {
+                        this.style.transform = '';
+                        this.innerHTML = '<i class="fas fa-cart-plus"></i>';
+                        this.style.background = '';
+                    }, 1000);
+                });
+            });
+        });
+
+        // ========== FUNCIONES DEL CARRITO ==========
+        function addToCart(product) {
+            cart.push(product);
+            saveCart();
+            updateCart();
+            showNotification('Producto agregado al carrito');
+        }
+
+        function updateCart() {
+            const cartItems = document.getElementById('cartItems');
+            const cartBadge = document.getElementById('cartBadge');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartBadge.textContent = totalItems;
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="cart-empty">
+                        <i class="fas fa-shopping-cart"></i>
+                        <p>Tu carrito está vacío</p>
+                        <p style="font-size: 14px; color: #ccc;">Agrega productos para comenzar</p>
+                    </div>
+                `;
+                cartTotal.textContent = '$0 MXN';
+                return;
+            }
+            
+            let html = '';
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                html += `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.name}" class="cart-item-img">
+                        <div class="cart-item-details">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-info">
+                                <span>${item.size}ml</span>
+                            </div>
+                            <div class="cart-item-price">${itemTotal} MXN</div>
+                            <div class="cart-item-controls">
+                                <button class="quantity-btn" onclick="decreaseQuantity(${item.id})">-</button>
+                                <span class="quantity-display">${item.quantity}</span>
+                                <button class="quantity-btn" onclick="increaseQuantity(${item.id})">+</button>
+                            </div>
+                        </div>
+                        <button class="remove-item" onclick="removeItem(${item.id})">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                `;
+            });
+            
+            cartItems.innerHTML = html;
+            cartTotal.textContent = `${total} MXN`;
+        }
+
+        function increaseQuantity(id) {
+            const item = cart.find(item => item.id === id);
+            if (item) {
+                item.quantity++;
+                saveCart();
+                updateCart();
+            }
+        }
+
+        function decreaseQuantity(id) {
+            const item = cart.find(item => item.id === id);
+            if (item && item.quantity > 1) {
+                item.quantity--;
+                saveCart();
+                updateCart();
+            }
+        }
+
+        function removeItem(id) {
+            cart = cart.filter(item => item.id !== id);
+            saveCart();
+            updateCart();
+            showNotification('Producto eliminado del carrito');
+        }
+
+        function clearCart() {
+            if (cart.length === 0) return;
+            
+            if (confirm('¿Estás seguro de que quieres vaciar el carrito?')) {
+                cart = [];
+                saveCart();
+                updateCart();
+                showNotification('Carrito vaciado');
+            }
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cartModal');
+            const overlay = document.getElementById('cartOverlay');
+            
+            modal.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        function checkout() {
+            // Verificar si hay sesión activa
+            const currentUser = localStorage.getItem('currentUser');
+            
+            if (!currentUser) {
+                showNotification('Debes iniciar sesión para continuar');
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 2000);
+                return;
+            }
+
+            if (cart.length === 0) {
+                alert('Tu carrito está vacío');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            alert(`Total a pagar: ${total} MXN\n\n¡Gracias por tu compra!`);
+            cart = [];
+            saveCart();
+            updateCart();
+            toggleCart();
+        }
+
+        function saveCart() {
+            localStorage.setItem('wineCart', JSON.stringify(cart));
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.innerHTML = `<i class="fas fa-check-circle"></i> ${message}`;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+    </script>
+
+<a href="inicio de sesion.html" class="user-btn">
+    <i class="fas fa-user"></i>
+</a>
+</body>
+</html>

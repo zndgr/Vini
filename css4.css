@@ -1,0 +1,503 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1a0a0a 0%, #0f0505 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Fondo animado */
+.animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(139, 21, 56, 0.1);
+    animation: float-up 20s infinite ease-in-out;
+}
+
+.circle:nth-child(1) { 
+    width: 80px; 
+    height: 80px; 
+    left: 10%; 
+    animation-delay: 0s; 
+}
+.circle:nth-child(2) { 
+    width: 60px; 
+    height: 60px; 
+    left: 70%; 
+    animation-delay: 3s; 
+}
+.circle:nth-child(3) { 
+    width: 100px; 
+    height: 100px; 
+    left: 40%; 
+    animation-delay: 6s; 
+}
+.circle:nth-child(4) { 
+    width: 50px; 
+    height: 50px; 
+    left: 80%; 
+    animation-delay: 9s; 
+}
+
+@keyframes float-up {
+    0% { bottom: -100px; opacity: 0; }
+    10%, 90% { opacity: 1; }
+    100% { bottom: 100%; opacity: 0; }
+}
+
+/* Contenedor principal */
+.login-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 480px;
+    padding: 2rem;
+    animation: slideIn 0.8s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tarjeta de login */
+.login-card {
+    background: rgba(26, 10, 10, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 40px;
+    padding: 3rem;
+    box-shadow: 0 30px 80px rgba(139, 21, 56, 0.4);
+    border: 2px solid rgba(139, 21, 56, 0.5);
+    transition: all 0.3s ease;
+}
+
+.login-card:hover {
+    box-shadow: 0 40px 100px rgba(139, 21, 56, 0.6);
+    transform: translateY(-5px);
+}
+
+/* Logo section */
+.logo-section {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.logo-circle {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 1.5rem;
+    background: linear-gradient(135deg, #8B1538, #722F37);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: #F5E6D3;
+    box-shadow: 0 10px 30px rgba(139, 21, 56, 0.5);
+    animation: rotate 20s linear infinite;
+    border: 3px solid #D4AF37;
+}
+
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.brand-name {
+    font-size: 2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #8B1538, #D4AF37);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+}
+
+.brand-tagline {
+    color: #C9A961;
+    font-size: 0.95rem;
+    font-weight: 400;
+}
+
+/* Formulario */
+.login-form {
+    width: 100%;
+}
+
+.form-title {
+    font-size: 1.8rem;
+    color: #D4AF37;
+    text-align: center;
+    margin-bottom: 2rem;
+    font-weight: 700;
+}
+
+/* Input groups */
+.input-group {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+.input-group.focused .input-icon {
+    color: #8B1538;
+    transform: scale(1.1);
+}
+
+.input-icon {
+    position: absolute;
+    left: 1.2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #D4AF37;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    z-index: 2;
+}
+
+.form-input {
+    width: 100%;
+    padding: 1.1rem 1.2rem 1.1rem 3.5rem;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid rgba(139, 21, 56, 0.3);
+    border-radius: 15px;
+    color: #F5E6D3;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.form-input::placeholder {
+    color: rgba(201, 169, 97, 0.5);
+}
+
+.form-input:focus {
+    border-color: #8B1538;
+    background: rgba(0, 0, 0, 0.7);
+    box-shadow: 0 5px 20px rgba(139, 21, 56, 0.3);
+}
+
+/* Toggle password */
+.toggle-password {
+    position: absolute;
+    right: 1.2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #D4AF37;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    z-index: 2;
+}
+
+.toggle-password:hover {
+    color: #8B1538;
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* Opciones del formulario */
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.8rem;
+    font-size: 0.9rem;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #C9A961;
+    cursor: pointer;
+}
+
+.remember-me input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: #8B1538;
+}
+
+.forgot-password {
+    color: #D4AF37;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.forgot-password:hover {
+    color: #8B1538;
+    text-decoration: underline;
+}
+
+/* Botón de submit */
+.btn-submit {
+    width: 100%;
+    padding: 1.2rem;
+    background: linear-gradient(135deg, #8B1538, #722F37);
+    border: none;
+    border-radius: 15px;
+    color: #F5E6D3;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(139, 21, 56, 0.4);
+    margin-bottom: 1.5rem;
+}
+
+.btn-submit:hover {
+    background: linear-gradient(135deg, #722F37, #5C1F28);
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(139, 21, 56, 0.6);
+}
+
+.btn-submit:active {
+    transform: translateY(-1px);
+}
+
+.btn-submit i {
+    transition: transform 0.3s ease;
+}
+
+.btn-submit:hover i {
+    transform: translateX(5px);
+}
+
+/* Separador */
+.divider {
+    position: relative;
+    text-align: center;
+    margin: 2rem 0;
+}
+
+.divider::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 100%;
+    height: 1px;
+    background: rgba(139, 21, 56, 0.3);
+}
+
+.divider span {
+    position: relative;
+    background: rgba(26, 10, 10, 0.95);
+    padding: 0 1rem;
+    color: #C9A961;
+    font-size: 0.9rem;
+}
+
+/* Botones sociales */
+.social-login {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.social-btn {
+    padding: 1rem;
+    border: 2px solid rgba(139, 21, 56, 0.3);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.3);
+    color: #D4AF37;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.social-btn:hover {
+    background: rgba(139, 21, 56, 0.2);
+    border-color: #8B1538;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(139, 21, 56, 0.3);
+}
+
+.social-btn.google:hover {
+    border-color: #D4AF37;
+}
+
+.social-btn.facebook:hover {
+    border-color: #8B1538;
+}
+
+.social-btn i {
+    font-size: 1.2rem;
+}
+
+/* Texto para cambiar entre formularios */
+.switch-text {
+    text-align: center;
+    color: #C9A961;
+    font-size: 0.95rem;
+}
+
+.switch-link {
+    color: #D4AF37;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.switch-link:hover {
+    color: #8B1538;
+    text-decoration: underline;
+}
+
+/* Ocultar formularios */
+.auth-form.hidden {
+    display: none;
+}
+
+/* Notificación */
+.notification {
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    padding: 1.2rem 2rem;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-weight: 600;
+    font-size: 1rem;
+    z-index: 9999;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transform: translateX(500px);
+    transition: transform 0.4s ease;
+}
+
+.notification.show {
+    transform: translateX(0);
+}
+
+.notification.hidden {
+    display: none;
+}
+
+.notification.success {
+    background: linear-gradient(135deg, #8B1538, #722F37);
+    color: #F5E6D3;
+    border: 2px solid #D4AF37;
+}
+
+.notification.error {
+    background: linear-gradient(135deg, #5C1F28, #3D0F1A);
+    color: #F5E6D3;
+    border: 2px solid #8B1538;
+}
+
+.notification i {
+    font-size: 1.3rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .login-container {
+        padding: 1rem;
+    }
+
+    .login-card {
+        padding: 2rem 1.5rem;
+        border-radius: 30px;
+    }
+
+    .logo-circle {
+        width: 80px;
+        height: 80px;
+        font-size: 2.5rem;
+    }
+
+    .brand-name {
+        font-size: 1.6rem;
+    }
+
+    .form-title {
+        font-size: 1.5rem;
+    }
+
+    .social-login {
+        grid-template-columns: 1fr;
+    }
+
+    .notification {
+        left: 1rem;
+        right: 1rem;
+        top: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-card {
+        padding: 1.5rem;
+    }
+
+    .brand-name {
+        font-size: 1.4rem;
+    }
+
+    .form-title {
+        font-size: 1.3rem;
+    }
+
+    .form-input {
+        padding: 1rem 1rem 1rem 3rem;
+        font-size: 0.95rem;
+    }
+}
+
+/* Animaciones adicionales */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.login-card {
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* Efecto hover en inputs */
+.form-input:hover {
+    border-color: rgba(139, 21, 56, 0.5);
+}

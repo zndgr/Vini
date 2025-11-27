@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Vinoteca</title>
+    <link rel="stylesheet" href="css4.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Fondo animado -->
+    <div class="animated-bg">
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+    </div>
+
+    <!-- Contenedor principal -->
+    <div class="login-container">
+        <!-- Tarjeta de login/registro -->
+        <div class="login-card">
+            <!-- Logo -->
+            <div class="logo-section">
+                <div class="logo-circle">
+                    <i class="fas fa-wine-bottle"></i>
+                </div>
+                <h1 class="brand-name">Vinoteca Premium</h1>
+                <p class="brand-tagline">La excelencia en cada copa</p>
+            </div>
+
+            <!-- Formulario de LOGIN -->
+            <form id="loginForm" class="auth-form">
+                <h2 class="form-title">Iniciar Sesión</h2>
+                
+                <!-- Email -->
+                <div class="input-group">
+                    <div class="input-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <input 
+                        type="email" 
+                        id="loginEmail" 
+                        class="form-input" 
+                        placeholder="Correo electrónico"
+                        required
+                    >
+                </div>
+
+                <!-- Contraseña -->
+                <div class="input-group">
+                    <div class="input-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <input 
+                        type="password" 
+                        id="loginPassword" 
+                        class="form-input" 
+                        placeholder="Contraseña"
+                        required
+                    >
+                    <button type="button" class="toggle-password" data-target="loginPassword">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+
+                <!-- Recordar y Olvidé contraseña -->
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox" id="remember">
+                        <span>Recordarme</span>
+                    </label>
+                    <a href="#" class="forgot-password">¿Olvidaste tu contraseña?</a>
+                </div>
+
+                <!-- Botón de login -->
+                <button type="submit" class="btn-submit">
+                    <span>Iniciar Sesión</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+
+                <!-- Cambiar a registro -->
+                <p class="switch-text">
+                    ¿No tienes cuenta? <a href="#" class="switch-link" id="showRegister">Regístrate aquí</a>
+                </p>
+            </form>
+
+            <!-- Formulario de REGISTRO -->
+            <form id="registerForm" class="auth-form hidden">
+                <h2 class="form-title">Crear Cuenta</h2>
+                
+                <!-- Nombre -->
+                <div class="input-group">
+                    <div class="input-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <input 
+                        type="text" 
+                        id="registerName" 
+                        class="form-input" 
+                        placeholder="Nombre completo"
+                        required
+                    >
+                </div>
+
+                <!-- Email -->
+                <div class="input-group">
+                    <div class="input-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <input 
+                        type="email" 
+                        id="registerEmail" 
+                        class="form-input" 
+                        placeholder="Correo electrónico"
+                        required
+                    >
+                </div>
+
+                <!-- Contraseña -->
+                <div class="input-group">
+                    <div class="input-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <input 
+                        type="password" 
+                        id="registerPassword" 
+                        class="form-input" 
+                        placeholder="Contraseña"
+                        required
+                        minlength="6"
+                    >
+                    <button type="button" class="toggle-password" data-target="registerPassword">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+
+                <!-- Confirmar Contraseña -->
+                <div class="input-group">
+                    <div class="input-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <input 
+                        type="password" 
+                        id="confirmPassword" 
+                        class="form-input" 
+                        placeholder="Confirmar contraseña"
+                        required
+                        minlength="6"
+                    >
+                    <button type="button" class="toggle-password" data-target="confirmPassword">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+
+                <!-- Términos y condiciones -->
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox" id="acceptTerms" required>
+                        <span>Acepto los términos y condiciones</span>
+                    </label>
+                </div>
+
+                <!-- Botón de registro -->
+                <button type="submit" class="btn-submit">
+                    <span>Crear Cuenta</span>
+                    <i class="fas fa-user-plus"></i>
+                </button>
+
+                <!-- Cambiar a login -->
+                <p class="switch-text">
+                    ¿Ya tienes cuenta? <a href="#" class="switch-link" id="showLogin">Inicia sesión aquí</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notificación -->
+    <div id="notification" class="notification hidden">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText">Inicio de sesión exitoso</span>
+    </div>
+
+    <script>
+        // Sistema de usuarios (simulado con localStorage)
+        const users = JSON.parse(localStorage.getItem('wineUsers')) || [];
+
+        // Cambiar entre login y registro
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const showRegisterBtn = document.getElementById('showRegister');
+        const showLoginBtn = document.getElementById('showLogin');
+
+        showRegisterBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            loginForm.classList.add('hidden');
+            registerForm.classList.remove('hidden');
+        });
+
+        showLoginBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            registerForm.classList.add('hidden');
+            loginForm.classList.remove('hidden');
+        });
+
+        // Toggle mostrar/ocultar contraseña
+        document.querySelectorAll('.toggle-password').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const targetId = this.getAttribute('data-target');
+                const passwordInput = document.getElementById(targetId);
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                
+                const icon = this.querySelector('i');
+                icon.classList.toggle('fa-eye');
+                icon.classList.toggle('fa-eye-slash');
+            });
+        });
+
+        // REGISTRO
+        registerForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const acceptTerms = document.getElementById('acceptTerms').checked;
+
+            // Validaciones
+            if (!acceptTerms) {
+                showNotification('Debes aceptar los términos y condiciones', 'error');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showNotification('Las contraseñas no coinciden', 'error');
+                return;
+            }
+
+            if (password.length < 6) {
+                showNotification('La contraseña debe tener al menos 6 caracteres', 'error');
+                return;
+            }
+
+            // Verificar si el email ya existe
+            const existingUser = users.find(u => u.email === email);
+            if (existingUser) {
+                showNotification('Este correo ya está registrado', 'error');
+                return;
+            }
+
+            // Crear nuevo usuario
+            const newUser = {
+                id: Date.now(),
+                name: name,
+                email: email,
+                password: password, // En producción, NUNCA guardes contraseñas en texto plano
+                createdAt: new Date().toISOString()
+            };
+
+            users.push(newUser);
+            localStorage.setItem('wineUsers', JSON.stringify(users));
+
+            showNotification('¡Cuenta creada exitosamente! Ahora puedes iniciar sesión', 'success');
+            
+            // Limpiar formulario
+            registerForm.reset();
+            
+            // Cambiar a login después de 2 segundos
+            setTimeout(() => {
+                registerForm.classList.add('hidden');
+                loginForm.classList.remove('hidden');
+            }, 2000);
+        });
+
+        // LOGIN
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const remember = document.getElementById('remember').checked;
+
+            // Buscar usuario
+            const user = users.find(u => u.email === email && u.password === password);
+
+            if (user) {
+                // Login exitoso
+                showNotification('¡Bienvenido, ' + user.name + '!', 'success');
+                
+                // Guardar sesión
+                const session = {
+                    userId: user.id,
+                    name: user.name,
+                    email: user.email,
+                    loginTime: new Date().toISOString()
+                };
+
+                localStorage.setItem('currentUser', JSON.stringify(session));
+                
+                // Guardar email si "recordarme" está activo
+                if (remember) {
+                    localStorage.setItem('rememberedEmail', email);
+                } else {
+                    localStorage.removeItem('rememberedEmail');
+                }
+
+                // Redirigir después de 2 segundos
+                setTimeout(() => {
+                    window.location.href = 'index.html'; // Cambia esto a tu página principal
+                }, 2000);
+            } else {
+                showNotification('Email o contraseña incorrectos', 'error');
+            }
+        });
+
+        // Función para mostrar notificaciones
+        function showNotification(message, type) {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notificationText');
+            const icon = notification.querySelector('i');
+            
+            notificationText.textContent = message;
+            
+            // Cambiar icono según el tipo
+            if (type === 'success') {
+                icon.className = 'fas fa-check-circle';
+            } else {
+                icon.className = 'fas fa-exclamation-circle';
+            }
+            
+            notification.className = 'notification ' + type;
+            
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 10);
+
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    notification.className = 'notification hidden';
+                }, 400);
+            }, 3000);
+        }
+
+        // Cargar email guardado si existe
+        window.addEventListener('load', function() {
+            const rememberedEmail = localStorage.getItem('rememberedEmail');
+            if (rememberedEmail) {
+                document.getElementById('loginEmail').value = rememberedEmail;
+                document.getElementById('remember').checked = true;
+            }
+
+            // Si ya hay una sesión activa, redirigir
+            const currentUser = localStorage.getItem('currentUser');
+            if (currentUser) {
+                const user = JSON.parse(currentUser);
+                showNotification('Ya tienes una sesión activa como ' + user.name, 'success');
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 2000);
+            }
+        });
+
+        // Animación de entrada de los inputs
+        const inputs = document.querySelectorAll('.form-input');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.classList.add('focused');
+            });
+
+            input.addEventListener('blur', function() {
+                if (this.value === '') {
+                    this.parentElement.classList.remove('focused');
+                }
+            });
+        });
+
+        // Función para cerrar sesión (la puedes llamar desde cualquier página)
+        function logout() {
+            localStorage.removeItem('currentUser');
+            showNotification('Sesión cerrada exitosamente', 'success');
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 1500);
+        }
+
+        // Hacer la función disponible globalmente
+        window.logout = logout;
+    </script>
+</body>
+</html>
